@@ -1,12 +1,14 @@
 # MankeDoMath
 
-A calculator inside Minecraft that knows what a shulker is.
+[![Release](https://img.shields.io/github/v/release/CodeW4VE/MankeDoMath?label=release)](https://github.com/CodeW4VE/MankeDoMath/releases)
+![Minecraft](https://img.shields.io/badge/minecraft-1.21%20to%2026.3-62B47A)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Quick sums without leaving the game: farm rates, how many shulkers a pile of
-items is, how long something takes to fill.
+A calculator inside Minecraft that understands stacks, shulker boxes, ticks and chunks. Work out farm rates, item counts and times without leaving the game.
 
-**Server-side only.** Players install nothing, and vanilla clients still get
-autocomplete for the command.
+![Five calculations in the game chat](docs/img/chat.png)
+
+Server-side only. Players install nothing, and vanilla clients get autocomplete for the command.
 
 ```
 /m 3456 items in sb      ->  2 shulkers
@@ -15,8 +17,6 @@ autocomplete for the command.
 /m 20st in sb            ->  0.7407 shulkers
 /m 1h + 30m              ->  108000 ticks (1h 30m)
 ```
-
-![Four sums and a division by zero, in chat](docs/img/chat.png)
 
 Results are only shown to whoever asked. `/math share` posts one to public chat.
 
@@ -50,8 +50,7 @@ Minecraft 26.3 requires Java 25, Fabric Loader 0.19.5 or newer and Fabric API fo
 | `b` `c` `r` | blocks, chunks, regions | `2c` = 32 blocks |
 
 Longer spellings work too (`stacks`, `shulkerboxes`, `items`, `minutes`, `chunks`),
-with or without a space after the number. `sh` is still accepted for a shulker
-box if that is what your fingers already do.
+with or without a space after the number. `sh` is also accepted for a shulker box.
 
 Convert with `in`:
 
@@ -69,7 +68,7 @@ multiplication. **Functions**: `sqrt min max abs floor ceil round log ln`.
 
 <!-- modrinth:end -->
 
-## When you get it wrong
+## Error messages
 
 ```
 /m 1/0        ->  dividing by zero is how you summon things. Cannot divide by zero
@@ -78,10 +77,10 @@ multiplication. **Functions**: `sqrt min max abs floor ceil round log ln`.
 /m banana     ->  manke can do math but no reading minds. Unknown name 'banana'
 ```
 
-The joke always comes with the real reason, and the exact character that broke
-is underlined. Set `funny_errors=false` to drop the jokes.
+Every message states the reason and underlines the character that caused it. Set
+`funny_errors=false` in the config for plain messages.
 
-## Safety
+## Limits
 
 There is no `eval` and no scripting engine. The parser is hand written and only
 reads this small math grammar, so it cannot run anything else on the server.
@@ -125,4 +124,4 @@ with no Minecraft in it and has its own tests, which run in CI on every push:
 
 ## License
 
-MIT. Part of [W4VE](https://github.com/CodeW4VE), Ware 4 Vanilla Experience.
+[MIT](LICENSE)
