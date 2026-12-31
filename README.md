@@ -6,7 +6,7 @@
 
 A calculator inside Minecraft that understands stacks, shulker boxes, ticks and chunks. Work out farm rates, item counts and times without leaving the game.
 
-![Five calculations in the game chat](docs/img/chat.png)
+![Three sums in the game chat, and what it says when you divide by zero](docs/img/mankedomath.gif)
 
 Server-side only. Players install nothing, and vanilla clients get autocomplete for the command.
 
