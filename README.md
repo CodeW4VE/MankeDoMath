@@ -1,7 +1,7 @@
 # MankeDoMath
 
 [![Release](https://img.shields.io/github/v/release/CodeW4VE/MankeDoMath?label=release)](https://github.com/CodeW4VE/MankeDoMath/releases)
-![Minecraft](https://img.shields.io/badge/minecraft-1.21%20to%2026.3-62B47A)
+![Minecraft](https://img.shields.io/badge/minecraft-1.21%20to%2026.4.1-62B47A)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A calculator inside Minecraft that understands stacks, shulker boxes, ticks and chunks. Work out farm rates, item counts and times without leaving the game.
@@ -22,9 +22,9 @@ Results are only shown to whoever asked. `/math share` posts one to public chat.
 
 ## Installation
 
-Supports Minecraft 1.21 through 26.3. Download the jar for your Minecraft version from [GitHub Releases](https://github.com/CodeW4VE/MankeDoMath/releases) or [Modrinth](https://modrinth.com/mod/mankedomath), put it in the server's `mods/` folder and restart. Players do not need the mod.
+Supports Minecraft 1.21 through 26.4.1. Download the jar for your Minecraft version from [GitHub Releases](https://github.com/CodeW4VE/MankeDoMath/releases) or [Modrinth](https://modrinth.com/mod/mankedomath), put it in the server's `mods/` folder and restart. Players do not need the mod.
 
-Minecraft 26.3 requires Java 25, Fabric Loader 0.19.5 or newer and Fabric API for 26.3. Earlier 1.21 versions use Java 21. Replace the old jar when updating and retain `config/mankedomath.conf` to keep your settings.
+Minecraft 26.4 and 26.4.1 share one jar. Use Java 25, Fabric Loader 0.20.1 or newer and Fabric API for your Minecraft version. Minecraft 26.3 requires Java 25, Fabric Loader 0.19.5 or newer and Fabric API for 26.3. Earlier 1.21 versions use Java 21. Replace the old jar when updating and retain `config/mankedomath.conf` to keep your settings.
 
 ## Commands
 

@@ -55,11 +55,13 @@ TARGETS = {
     "26.1.2": "0.155.2+26.1.2",
     "26.2": "0.156.0+26.2",
     "26.3": "0.161.0+26.3",
+    "26.4.1": "0.170.1+26.4.1",
 }
 
 # Versions a shipped jar also runs on, so they are declared rather than built. 26.1 and 26.1.1
 # share a Fabric API build with 26.1.2 and nothing this mod touches changed between them.
 COVERS = {
+    "26.4.1": ["26.4"],
     "1.21": ["1.21.1"],
     "26.1.2": ["26.1", "26.1.1"],
 }
@@ -71,7 +73,7 @@ SKIP = {"1.21.1"}
 # Release order. Variant directories inherit forwards along it, so it has to be the real order
 # and not the order of the table above.
 ORDER = ["1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8",
-         "1.21.9", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3"]
+         "1.21.9", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3", "26.4", "26.4.1"]
 
 
 def unobfuscated(version):
@@ -164,6 +166,14 @@ RULES = {
     "26.1.2": SINCE_26_1,
     "26.2": SINCE_26_1,
     "26.3": SINCE_26_1,
+    "26.4.1": SINCE_26_1 + [
+        (".requires(source -> !MankeDoMath", ".requires(net.fabricmc.fabric.api.permission.v1.PermissionPredicates.custom(ctx -> !MankeDoMath"),
+        ("|| Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source))",
+         "|| ctx.permissionLevel().isEqualOrHigherThan(net.minecraft.server.permissions.PermissionLevel.GAMEMASTERS), false))"),
+        ("Commands.LEVEL_GAMEMASTERS", "net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS"),
+        ("com.mojang.brigadier.arguments.StringArgumentType", "net.minecraft.commands.arguments.StringArgument"),
+        ("StringArgumentType.", "StringArgument."),
+    ],
 }
 
 
@@ -291,25 +301,30 @@ def build(version, api, errors_only=False):
             line = f"minecraft_version={version}"
         elif line.startswith("fabric_api_version="):
             line = f"fabric_api_version={api}"
-        elif version == "26.3" and line.startswith("loader_version="):
-            line = "loader_version=0.19.5"
+        elif version in ("26.3", "26.4.1") and line.startswith("loader_version="):
+            line = "loader_version=" + ("0.20.1" if version == "26.4.1" else "0.19.5")
+
+        if version == "26.4.1" and line.startswith("loom_version="):
+            line = "loom_version=1.19.7"
 
         lines.append(line)
 
     properties.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    if version == "26.3":
+    if version in ("26.3", "26.4.1"):
+        distribution = "gradle-9.8.0-bin.zip" if version == "26.4.1" else "gradle-9.6.0-bin.zip"
         wrapper = target / "gradle" / "wrapper" / "gradle-wrapper.properties"
         wrapper.write_text(wrapper.read_text(encoding="utf-8")
-                           .replace("gradle-9.5.1-bin.zip", "gradle-9.6.0-bin.zip"),
+                           .replace("gradle-9.5.1-bin.zip", distribution),
                            encoding="utf-8")
 
     manifest = target / "src" / "main" / "resources" / "fabric.mod.json"
     text = manifest.read_text(encoding="utf-8")
     text = re.sub(r'"minecraft": "[^"]*"', f'"minecraft": "{accepted_range(version)}"', text)
 
-    if version == "26.3":
-        text = re.sub(r'"fabricloader": "[^"]*"', '"fabricloader": ">=0.19.5"', text)
+    if version in ("26.3", "26.4.1"):
+        loader = "0.20.1" if version == "26.4.1" else "0.19.5"
+        text = re.sub(r'"fabricloader": "[^"]*"', f'"fabricloader": ">={loader}"', text)
 
     # 26.x runs on Java 25 and nothing older, and its mixins are compiled to match.
     if unobfuscated(version):
